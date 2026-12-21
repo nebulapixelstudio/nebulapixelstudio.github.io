@@ -1,57 +1,306 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nebula Pixel Studio</title>
 <meta name="description" content="Nebula Pixel Studio — indie pixel-art games. Home of KOZMIK: Merge to Black Hole.">
-<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#07051a">
+<meta property="og:title" content="Nebula Pixel Studio">
+<meta property="og:description" content="Pixel-art space games. Home of KOZMIK: Merge to Black Hole.">
+<meta property="og:image" content="https://nebulapixelstudio.github.io/img/en_feature.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#07061a;--card:#12103a;--ink:#ecebff;--mute:#a7a3d9;--acc:#8f87ff;--gold:#ffd23f}
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#2a1f6e 0,transparent 60%),var(--bg);color:var(--ink);
-       font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 64px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:40px}
-  header .dot{width:14px;height:14px;background:var(--acc);box-shadow:0 0 18px var(--acc);image-rendering:pixelated}
-  header b{letter-spacing:.14em;text-transform:uppercase;font-size:15px}
-  .game{background:var(--card);border:2px solid #2c2770;border-radius:14px;overflow:hidden}
-  .game img.hero{display:block;width:100%;height:auto;image-rendering:pixelated}
-  .body{padding:24px;display:flex;gap:20px;align-items:flex-start}
-  .body img{width:88px;height:88px;border-radius:18px;image-rendering:pixelated;flex:none}
-  h1{margin:0 0 4px;font-size:26px}
-  .tag{color:var(--gold);font-weight:600;margin:0 0 10px}
-  p{margin:0 0 10px;color:var(--mute)}
-  .badge{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#0b0a24;font-weight:700;text-decoration:none}
-  .badge.soon{background:#2c2770;color:var(--ink)}
-  footer{margin-top:40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px}
-  footer a{color:var(--ink)}
-  @media(max-width:560px){.body{flex-direction:column}}
+:root{--bg:#07051a;--panel:#120d33e6;--edge:#4a3fa8;--ink:#ece8ff;--dim:#a49dd8;--gold:#ffd23f;--pink:#ff5adc;--cyan:#6fe3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Jersey 10',ui-monospace,monospace;font-size:21px;line-height:1.35;overflow-x:hidden}
+img,canvas{image-rendering:pixelated;display:block}
+a{color:inherit}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2}
+.vign{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,#04020ecc 100%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:2px solid transparent}
+nav.solid{background:#07051ae0;backdrop-filter:blur(6px);border-color:#221a5a}
+nav .wrap{display:flex;align-items:center;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px}
+.brand b{font-size:24px;letter-spacing:2px;font-weight:400;white-space:nowrap}
+.brand small{display:block;font-size:13px;letter-spacing:5px;color:var(--dim);margin-top:-6px}
+nav .sp{flex:1}
+nav .lk{text-decoration:none;color:var(--dim);font-size:20px;padding:4px 10px;position:relative}
+nav .lk::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+nav .lk:hover{color:#fff}nav .lk:hover::after{transform:scaleX(1)}
+.lang{display:flex;border:2px solid var(--edge);background:#0b0824}
+.lang button{background:none;border:0;color:var(--dim);font:inherit;font-size:18px;padding:2px 11px;cursor:pointer}
+.lang button.on{background:var(--edge);color:#fff}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:10px;padding-top:68px}
+.hero h1{font-size:clamp(56px,8.4vw,108px);line-height:.88;font-weight:400;letter-spacing:3px;text-shadow:5px 5px 0 #2a1460,0 0 40px #8a5cff55}
+.hero h1 .p{color:var(--gold);text-shadow:5px 5px 0 #6a4a08,0 0 40px #ffd23f55}
+.hero h1 .s{display:block;font-size:.42em;letter-spacing:.42em;color:var(--dim);text-shadow:none;margin-top:10px}
+.hero p{font-size:clamp(22px,2.4vw,27px);color:#cfc8ff;max-width:470px;margin-top:22px}
+.hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+#orrery{width:100%;max-width:570px;aspect-ratio:380/250;justify-self:center;filter:drop-shadow(0 0 30px #6a3cff33)}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);font-size:16px;letter-spacing:3px;text-align:center;animation:bob 2s ease-in-out infinite;text-decoration:none}
+.scroll::after{content:"";display:block;width:10px;height:10px;margin:6px auto 0;border-right:3px solid var(--dim);border-bottom:3px solid var(--dim);transform:rotate(45deg)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:24px;text-decoration:none;padding:10px 22px;background:var(--gold);color:#1a1030;border:0;box-shadow:0 5px 0 #a07c12,0 0 0 2px #0b0820,0 0 24px #ffd23f44;cursor:pointer;transition:transform .1s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a07c12,0 0 0 2px #0b0820,0 0 34px #ffd23f88}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a07c12,0 0 0 2px #0b0820}
+.btn.alt{background:#140f38;color:var(--ink);box-shadow:0 5px 0 #2a2270,0 0 0 2px var(--edge)}
+.btn.alt:hover{box-shadow:0 7px 0 #2a2270,0 0 0 2px #8a7cff,0 0 24px #8a7cff55}
+
+/* panels */
+.box{background:var(--panel);border:2px solid var(--edge);position:relative;box-shadow:0 0 0 2px #07051a,0 0 0 4px #2a2270,10px 10px 0 4px #03020a;backdrop-filter:blur(3px)}
+.box::before{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(90deg,transparent,#b9a8ff,transparent) top/40% 2px no-repeat;animation:scan 5s linear infinite}
+@keyframes scan{0%{background-position:-60% 0}100%{background-position:160% 0}}
+
+section{padding:70px 0;position:relative}
+h2{font-size:44px;font-weight:400;letter-spacing:2px;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:14px;height:14px;background:var(--pink);box-shadow:0 0 14px var(--pink);animation:blink 2.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+
+.game{padding:0;overflow:hidden}
+.game .feat{width:100%;height:auto;border-bottom:2px solid var(--edge);image-rendering:auto}
+.game .body{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:26px}
+.game .icon{width:112px;height:112px;border:2px solid var(--edge);image-rendering:auto}
+.game h3{font-size:46px;font-weight:400;letter-spacing:2px;line-height:1}
+.game h3 small{display:block;font-size:22px;color:var(--gold);letter-spacing:1px;margin-top:4px}
+.game .desc{grid-column:1/-1;color:#d9d3ff;font-size:22px}
+.feats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none}
+.feats li{background:#0d0928cc;border:2px solid #2a2270;padding:10px 12px;font-size:20px;display:flex;gap:10px;align-items:flex-start;transition:border-color .2s,transform .2s}
+.feats li:hover{border-color:#8a7cff;transform:translateY(-3px)}
+.feats li i{font-style:normal;color:var(--gold);flex:none}
+.game .cta{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.game .note{color:var(--dim);font-size:18px}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:26px 6px 22px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots img{width:216px;height:384px;object-fit:cover;flex:none;border:2px solid var(--edge);scroll-snap-align:start;image-rendering:auto;transition:transform .25s,box-shadow .25s}
+.shots img:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 14px 30px #000a,0 0 0 2px #8a7cff}
+
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.pad{padding:26px}
+.about p{color:#d9d3ff;font-size:22px}.about p+p{margin-top:12px}
+.soc{display:grid;gap:12px}
+.soc a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:12px 14px;background:#0d0928cc;border:2px solid #2a2270;font-size:24px;transition:border-color .15s,transform .15s}
+.soc a:hover{transform:translateX(5px)}
+.soc a canvas{width:32px;height:32px;flex:none}
+.soc a small{display:block;font-size:16px;color:var(--dim);margin-top:-4px}
+.soc .yt:hover{border-color:#ff6a8a}.soc .ig:hover{border-color:#ffa94d}.soc .ml:hover{border-color:var(--gold)}
+
+/* floating decor sprites */
+.deco{position:absolute;pointer-events:none;z-index:-1;will-change:transform}
+#dSat{right:-120px;top:20px;width:222px;height:222px}
+#dBH{left:-150px;top:30px;width:270px;height:270px}
+
+footer{padding:34px 0 48px;color:var(--dim);font-size:18px;border-top:2px solid #221a5a;margin-top:30px;background:#07051acc}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .sp{flex:1}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:84px;min-height:auto;padding-bottom:80px;gap:0}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero .cta{justify-content:center}
+  #orrery{order:-1;max-width:520px}
+  .scroll{display:none}
+}
+@media (max-width:760px){
+  body{font-size:20px}
+  nav .lk{display:none}
+  .two{grid-template-columns:1fr}
+  .game .body{grid-template-columns:1fr;padding:20px}
+  .game .icon{width:84px;height:84px}
+  section{padding:46px 0}
+  h2{font-size:38px}
+  #dSat{right:-90px;width:150px;height:150px}#dBH{left:-110px;width:180px;height:180px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.box::before,h2::before,.scroll{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><span class="dot"></span><b>Nebula Pixel Studio</b></header>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vign"></div>
 
-  <section class="game">
-    <img class="hero" src="kozmik-feature.jpg" alt="KOZMIK: Merge to Black Hole — pixel-art space merge game">
-    <div class="body">
-      <img src="kozmik-icon.png" alt="KOZMIK icon">
-      <div>
-        <h1>KOZMIK: Merge to Black Hole</h1>
-        <p class="tag">From dust to a black hole.</p>
-        <p>Drop planets into the jar, merge matching ones into bigger worlds, chain combos and grow your own black hole. A relaxing pixel-art space puzzle with daily challenges, star systems to explore and a cosmic atlas to complete.</p>
-        <a class="badge soon" href="https://play.google.com/store/apps/details?id=com.nebulapixel.kozmik">Google Play — coming soon</a>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b>NEBULA PIXEL</b><small>STUDIO</small></span></a>
+  <span class="sp"></span>
+  <a class="lk" href="#games" data-t="nGames">Oyunlar</a>
+  <a class="lk" href="#about" data-t="nAbout">Hakkımızda</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</div></nav>
+
+<header class="hero wrap" id="top">
+  <div>
+    <h1>NEBULA <span class="p">PIXEL</span><span class="s">STUDIO</span></h1>
+    <p data-t="tag">Pikselden yıldızlara: uzayı oynanabilir küçük oyunlara dönüştüren bağımsız bir stüdyo.</p>
+    <div class="cta">
+      <a class="btn" href="#games" data-t="seeGame">KOZMIK'i keşfet</a>
+      <a class="btn alt" href="https://youtube.com/@nebulapixelstudio" target="_blank" rel="noopener" data-t="watch">▶ Videoları izle</a>
+    </div>
+  </div>
+  <canvas id="orrery" width="380" height="250" aria-label="Pixel solar system"></canvas>
+  <a class="scroll" href="#games" data-t="down">KAYDIR</a>
+</header>
+
+<main class="wrap">
+  <section id="games">
+    <canvas class="deco" id="dSat" width="74" height="74" aria-hidden="true"></canvas>
+    <h2 class="rv" data-t="games">Oyunlarımız</h2>
+    <article class="box game rv">
+      <img class="feat" data-img="feature" src="img/tr_feature.jpg" alt="KOZMIK" width="1024" height="500">
+      <div class="body">
+        <img class="icon" src="img/kozmik-icon.png" alt="KOZMIK" width="112" height="112">
+        <div><h3>KOZMIK<small data-t="sub">Tozdan kara deliğe</small></h3></div>
+        <p class="desc" data-t="desc">Kavanoza gezegen bırak, aynı olanları birleştirip daha büyük dünyalar yarat, kombo zincirleri kur ve sonunda bir kara delik oluştur. Her birleşme seni yeni bir yıldız sistemine biraz daha yaklaştırır.</p>
+        <ul class="feats">
+          <li><i>✦</i><span data-t="f1">Gerçek yıldız sistemleri: TRAPPIST-1, Alfa Centauri ve daha fazlası</span></li>
+          <li><i>✦</i><span data-t="f2">Keşfettiğin gök cisimleriyle dolan Kozmik Atlas</span></li>
+          <li><i>✦</i><span data-t="f3">Günün meydan okuması ve haftalık sıralama</span></li>
+          <li><i>✦</i><span data-t="f4">Kombo ile hızlanan orijinal müzikler</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.nebulapixel.kozmik" target="_blank" rel="noopener" data-t="play">Google Play'de indir</a>
+          <span class="note" data-t="free">Ücretsiz · 10 dil</span>
+        </div>
       </div>
+    </article>
+    <div class="shots rv" aria-label="Screenshots">
+      <img data-img="kombo" src="img/tr_kombo.jpg" alt="" width="216" height="384" loading="lazy">
+      <img data-img="hub" src="img/tr_hub.jpg" alt="" width="216" height="384" loading="lazy">
+      <img data-img="bh" src="img/tr_bh.jpg" alt="" width="216" height="384" loading="lazy">
+      <img data-img="shop" src="img/tr_shop.jpg" alt="" width="216" height="384" loading="lazy">
     </div>
   </section>
 
-  <footer>
-    <span>© 2026 Nebula Pixel Studio</span>
-    <a href="https://sites.google.com/view/kozmikprivacypolicy/ana-sayfa">Privacy Policy</a>
-    <a href="mailto:nebulapixelgame@gmail.com">nebulapixelgame@gmail.com</a>
-    <a href="https://youtube.com/@nebulapixelstudio">YouTube</a>
-  </footer>
-</div>
+  <section id="about" class="two">
+    <canvas class="deco" id="dBH" width="90" height="90" aria-hidden="true"></canvas>
+    <div class="box pad about rv">
+      <h2 data-t="about">Hakkımızda</h2>
+      <p data-t="a1">Nebula Pixel, Türkiye'de bir mühendislik öğrencisinin kurduğu küçük bir oyun stüdyosu.</p>
+      <p data-t="a2">Amacımız basit: uzayın büyüleyici gerçeklerini, eğlenceli ve herkesin oynayabileceği piksel art oyunlarla yaymak.</p>
+    </div>
+    <div class="box pad rv">
+      <h2 data-t="follow">Takip et</h2>
+      <div class="soc">
+        <a class="yt" href="https://youtube.com/@nebulapixelstudio" target="_blank" rel="noopener"><canvas data-ic="yt" width="8" height="8"></canvas><span>YouTube<small>@nebulapixelstudio</small></span></a>
+        <a class="ig" href="https://www.instagram.com/nebulapixelstd" target="_blank" rel="noopener"><canvas data-ic="ig" width="8" height="8"></canvas><span>Instagram<small>@nebulapixelstd</small></span></a>
+        <a class="ml" href="mailto:nebulapixelgame@gmail.com"><canvas data-ic="ml" width="8" height="8"></canvas><span data-t="mail">E-posta<small>nebulapixelgame@gmail.com</small></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Nebula Pixel Studio</span><span class="sp"></span>
+  <a href="privacy.html" data-t="privacy">Gizlilik Politikası</a>
+  <a href="mailto:nebulapixelgame@gmail.com" data-t="contact">İletişim</a>
+</div></footer>
+
+<script>
+/* ---------- language ---------- */
+const T={
+ tr:{nGames:'Oyunlar',nAbout:'Hakkımızda',tag:'Pikselden yıldızlara: uzayı oynanabilir küçük oyunlara dönüştüren bağımsız bir stüdyo.',seeGame:"KOZMIK'i keşfet",watch:'▶ Videoları izle',down:'KAYDIR',games:'Oyunlarımız',sub:'Tozdan kara deliğe',
+  desc:'Kavanoza gezegen bırak, aynı olanları birleştirip daha büyük dünyalar yarat, kombo zincirleri kur ve sonunda bir kara delik oluştur. Her birleşme seni yeni bir yıldız sistemine biraz daha yaklaştırır.',
+  f1:'Gerçek yıldız sistemleri: TRAPPIST-1, Alfa Centauri ve daha fazlası',f2:'Keşfettiğin gök cisimleriyle dolan Kozmik Atlas',f3:'Günün meydan okuması ve haftalık sıralama',f4:'Kombo ile hızlanan orijinal müzikler',
+  play:"Google Play'de indir",free:'Ücretsiz · 10 dil',about:'Hakkımızda',a1:"Nebula Pixel, Türkiye'de bir mühendislik öğrencisinin kurduğu küçük bir oyun stüdyosu.",a2:'Amacımız basit: uzayın büyüleyici gerçeklerini, eğlenceli ve herkesin oynayabileceği piksel art oyunlarla yaymak.',
+  follow:'Takip et',mail:'E-posta<small>nebulapixelgame@gmail.com</small>',privacy:'Gizlilik Politikası',contact:'İletişim'},
+ en:{nGames:'Games',nAbout:'About',tag:'From pixels to the stars: an indie studio turning space into small, playable games.',seeGame:'Discover KOZMIK',watch:'▶ Watch videos',down:'SCROLL',games:'Our games',sub:'Merge to Black Hole',
+  desc:'Drop planets into the jar, merge matching ones into bigger worlds, chain combos and grow a black hole. Every merge brings you a little closer to a new star system.',
+  f1:'Real star systems: TRAPPIST-1, Alpha Centauri and more',f2:'A Cosmic Atlas that fills up as you discover',f3:'Daily challenge and weekly leaderboards',f4:'Original music that speeds up with your combo',
+  play:'Get it on Google Play',free:'Free · 10 languages',about:'About us',a1:'Nebula Pixel is a small game studio founded by an engineering student in Türkiye.',a2:'Our goal is simple: share the wonders of space through fun pixel-art games anyone can play.',
+  follow:'Follow',mail:'Email<small>nebulapixelgame@gmail.com</small>',privacy:'Privacy Policy',contact:'Contact'}};
+function setLang(l){document.documentElement.lang=l;for(const e of document.querySelectorAll('[data-t]')){const v=T[l][e.dataset.t];if(v!=null)e.innerHTML=v}
+  for(const e of document.querySelectorAll('[data-img]'))e.src='img/'+l+'_'+e.dataset.img+'.jpg';
+  for(const b of document.querySelectorAll('.lang button'))b.classList.toggle('on',b.dataset.l===l);try{localStorage.setItem('np-lang',l)}catch(e){}}
+for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>setLang(b.dataset.l);
+let L0='en';try{L0=localStorage.getItem('np-lang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
+setLang(L0);
+
+/* ---------- small pixel icons ---------- */
+const IC={yt:{c:'#ff5a7a',r:['01111110','11111111','11011111','11001111','11000111','11001111','11011111','01111110']},
+ ig:{c:'#ffa94d',r:['01111110','10000001','10011001','10100101','10100101','10011001','10000011','01111110']},
+ ml:{c:'#ffd23f',r:['11111111','11000011','10100101','10011001','10000001','10000001','10000001','11111111']}};
+for(const c of document.querySelectorAll('[data-ic]')){const d=IC[c.dataset.ic],g=c.getContext('2d');g.fillStyle=d.c;d.r.forEach((r,y)=>{for(let x=0;x<8;x++)if(r[x]==='1')g.fillRect(x,y,1,1)})}
+
+/* ---------- nav + reveal ---------- */
+const nav=document.getElementById('nav');
+const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* ---------- sprite sheets from the game (24 spin frames each) ---------- */
+const SP={};let spLoaded=0;
+[2,3,5,6,7,8,9,10].forEach(n=>{const im=new Image();im.onload=()=>{SP[n]={im,s:im.height,n:Math.round(im.width/im.height)};spLoaded++};im.src='img/spr/p'+n+'.png'});
+function spr(g,n,f,x,y){const s=SP[n];if(!s)return;const i=((f|0)%s.n+s.n)%s.n;g.drawImage(s.im,i*s.s,0,s.s,s.s,Math.round(x-s.s/2),Math.round(y-s.s/2),s.s,s.s)}
+
+/* ---------- background: pixel nebula + parallax stars + shooting stars ---------- */
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');const PX=3;let BW,BH,NEB,stars=[],shoot=[];
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16);
+function hsh(x,y){let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hsh(xi,yi),b=hsh(xi+1,yi),c=hsh(xi,yi+1),d=hsh(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){let s=0,a=.5,f=1;for(let o=0;o<4;o++){s+=a*vnoise(x*f,y*f);f*=2.03;a*=.5}return s}
+function mkNeb(){const w=Math.ceil(BW*1.4),h=Math.ceil(BH*1.6),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
+  const P=[[0,0,0,0],[38,14,80,120],[70,26,130,150],[120,50,190,160],[200,90,220,150],[255,170,235,140]];
+  const P2=[[0,0,0,0],[10,40,90,110],[20,80,150,130],[60,160,220,120]];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,b=BAY[(y&3)*4+(x&3)];
+    let n=fbm(x/55,y/55),m=fbm(x/90+40,y/90+12);n=Math.max(0,(n-.42)*2.4);m=Math.max(0,(m-.5)*2.6);
+    const k=Math.min(5,Math.floor(n*5+b*.9)),k2=Math.min(3,Math.floor(m*3+b*.9));
+    let c=k>0?P[k]:k2>0?P2[k2]:null;if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=c[3]}}
+  g.putImageData(im,0,0);return c}
+function bgSize(){BW=bg.width=Math.ceil(innerWidth/PX);BH=bg.height=Math.ceil(innerHeight/PX);NEB=mkNeb();stars=[];
+  const N=BW*BH/55;for(let i=0;i<N;i++){const L=Math.random();stars.push({x:Math.random()*BW,y:Math.random()*BH*3,l:L<.6?0:L<.9?1:2,p:Math.random()*6.28,s:.5+Math.random()*2,
+    c:Math.random()<.12?'#ffd9a8':Math.random()<.18?'#b8a8ff':Math.random()<.1?'#9ff7ff':'#ffffff'})}}
+let sy=0;
+function drawBg(t){const g=bx;g.fillStyle='#07051a';g.fillRect(0,0,BW,BH);
+  const gr=g.createLinearGradient(0,0,0,BH);gr.addColorStop(0,'rgba(30,12,70,.5)');gr.addColorStop(1,'rgba(8,4,30,0)');g.fillStyle=gr;g.fillRect(0,0,BW,BH);
+  const nx=-(t*.0016%(NEB.width-BW)),ny=-((sy*.05/PX)%(NEB.height-BH));g.globalAlpha=.95;g.drawImage(NEB,Math.round(nx),Math.round(ny));g.globalAlpha=1;
+  const sp=[.12,.3,.6];
+  for(const s of stars){const y=((s.y-sy/PX*sp[s.l]-t*.002*(s.l+1))%(BH*3)+BH*3)%(BH*3);if(y>=BH)continue;const a=.3+.7*Math.abs(Math.sin(t/1000*s.s+s.p));g.globalAlpha=a;g.fillStyle=s.c;g.fillRect(s.x|0,y|0,1,1);
+    if(s.l===2&&a>.85){g.globalAlpha=(a-.85)*4;g.fillRect((s.x|0)-1,y|0,3,1);g.fillRect(s.x|0,(y|0)-1,1,3)}}
+  g.globalAlpha=1;
+  if(!RED&&Math.random()<.006&&shoot.length<2)shoot.push({x:Math.random()*BW*.8+BW*.2,y:Math.random()*BH*.5,vx:-(1.6+Math.random()),vy:.7+Math.random()*.5,life:1});
+  for(const s of shoot){s.x+=s.vx*1.6;s.y+=s.vy*1.6;s.life-=.012;for(let k=0;k<14;k++){g.globalAlpha=Math.max(0,s.life)*(1-k/14);g.fillStyle=k<2?'#ffffff':'#bfa8ff';g.fillRect(Math.round(s.x-s.vx*k*.9),Math.round(s.y-s.vy*k*.9),1,1)}}
+  g.globalAlpha=1;shoot=shoot.filter(s=>s.life>0&&s.x>-20&&s.y<BH+20)}
+
+/* ---------- hero orrery: the real game sprites orbiting the Sun ---------- */
+const orr=document.getElementById('orrery'),ox=orr.getContext('2d');ox.imageSmoothingEnabled=false;
+const ORB=[{n:2,a:66,sp:1.9,p:1},{n:3,a:84,sp:1.4,p:3.6},{n:6,a:104,sp:1.0,p:5.2},{n:5,a:124,sp:.78,p:2.2},{n:7,a:144,sp:.52,p:.6},{n:8,a:160,sp:.4,p:4.1}];
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function drawOrr(t){const g=ox,W=380,H=250;g.clearRect(0,0,W,H);const cx=W/2+mx*8,cy=H/2+my*5,tilt=.34+my*.04,ts=t/1000;
+  for(const o of ORB){const a=o.a,b=a*tilt;for(let k=0;k<220;k++){if(k%3>1)continue;const th=k/220*6.2832,x=cx+Math.cos(th)*a,y=cy+Math.sin(th)*b;g.fillStyle=Math.sin(th)>0?'rgba(190,170,255,.42)':'rgba(170,150,255,.18)';g.fillRect(Math.round(x),Math.round(y),1,1)}}
+  const P=ORB.map(o=>{const th=o.p+ts*o.sp*.35;return{o,x:cx+Math.cos(th)*o.a,y:cy+Math.sin(th)*o.a*tilt,z:Math.sin(th)}}).sort((p,q)=>p.z-q.z);
+  for(const p of P)if(p.z<0)spr(g,p.o.n,ts*6*p.o.sp+p.o.p*4,p.x,p.y);
+  const gl=g.createRadialGradient(cx,cy,10,cx,cy,120);gl.addColorStop(0,'rgba(255,200,90,.45)');gl.addColorStop(.5,'rgba(255,120,60,.12)');gl.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gl;g.fillRect(cx-125,cy-125,250,250);
+  spr(g,9,ts*3,cx,cy);
+  for(const p of P)if(p.z>=0)spr(g,p.o.n,ts*6*p.o.sp+p.o.p*4,p.x,p.y)}
+
+/* ---------- floating decor ---------- */
+const dSat=document.getElementById('dSat'),dBH=document.getElementById('dBH'),sx1=dSat.getContext('2d'),sx2=dBH.getContext('2d');
+function drawDeco(t){const ts=t/1000;sx1.clearRect(0,0,74,74);spr(sx1,8,ts*4,37,37);sx2.clearRect(0,0,90,90);spr(sx2,10,ts*7,45,45);
+  const r1=dSat.parentElement.getBoundingClientRect(),r2=dBH.parentElement.getBoundingClientRect();
+  dSat.style.transform=`translateY(${(-r1.top*.18).toFixed(1)}px) rotate(${(Math.sin(ts*.4)*6).toFixed(2)}deg)`;
+  dBH.style.transform=`translateY(${(-r2.top*.12).toFixed(1)}px)`}
+
+/* ---------- loop ---------- */
+addEventListener('resize',bgSize);addEventListener('scroll',()=>{sy=scrollY;nav.classList.toggle('solid',scrollY>30)},{passive:true});
+bgSize();
+let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe(orr);
+function frame(t){drawBg(t);if(heroVis)drawOrr(t);drawDeco(t);if(!RED)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(RED){const k=setInterval(()=>{if(spLoaded>=8){frame(0);clearInterval(k)}},200)}
+</script>
 </body>
 </html>
