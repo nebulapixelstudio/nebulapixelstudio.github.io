@@ -16,8 +16,9 @@
 <style>
 :root{--bg:#07051a;--panel:#120d33e6;--edge:#4a3fa8;--ink:#ece8ff;--dim:#a49dd8;--gold:#ffd23f;--pink:#ff5adc;--cyan:#6fe3ff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Jersey 10',ui-monospace,monospace;font-size:21px;line-height:1.35;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden}
+/* decor planets hang over the edge: body cuts them at the screen edge, or phones and tablets widen the whole page */
+body{background:var(--bg);color:var(--ink);font-family:'Jersey 10',ui-monospace,monospace;font-size:21px;line-height:1.35;overflow-x:hidden;overflow-x:clip}
 img,canvas{image-rendering:pixelated;display:block}
 a{color:inherit}
 #bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2}
@@ -118,7 +119,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 }
 @media (max-width:760px){
   body{font-size:20px}
-  nav .lk{display:none}
+  nav .lk{display:none}.lang{margin-left:auto;flex:none}.brand{min-width:0}
   .two{grid-template-columns:1fr}
   .game .body{grid-template-columns:1fr;padding:20px}
   .game .icon{width:84px;height:84px}
@@ -260,7 +261,7 @@ function mkNeb(){const w=Math.ceil(BW*1.4),h=Math.ceil(BH*1.6),c=document.create
     const k=Math.min(5,Math.floor(n*5+b*.9)),k2=Math.min(3,Math.floor(m*3+b*.9));
     let c=k>0?P[k]:k2>0?P2[k2]:null;if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=c[3]}}
   g.putImageData(im,0,0);return c}
-function bgSize(){BW=bg.width=Math.ceil(innerWidth/PX);BH=bg.height=Math.ceil(innerHeight/PX);NEB=mkNeb();stars=[];
+function bgSize(){BW=bg.width=Math.ceil(innerWidth/PX);BH=bg.height=Math.ceil(Math.max(innerHeight,bg.clientHeight)/PX);NEB=mkNeb();stars=[];
   const N=BW*BH/55;for(let i=0;i<N;i++){const L=Math.random();stars.push({x:Math.random()*BW,y:Math.random()*BH*3,l:L<.6?0:L<.9?1:2,p:Math.random()*6.28,s:.5+Math.random()*2,
     c:Math.random()<.12?'#ffd9a8':Math.random()<.18?'#b8a8ff':Math.random()<.1?'#9ff7ff':'#ffffff'})}}
 let sy=0;
@@ -295,7 +296,8 @@ function drawDeco(t){const ts=t/1000;sx1.clearRect(0,0,74,74);spr(sx1,8,ts*4,37,
   dBH.style.transform=`translateY(${(-r2.top*.12).toFixed(1)}px)`}
 
 /* ---------- loop ---------- */
-addEventListener('resize',bgSize);addEventListener('scroll',()=>{sy=scrollY;nav.classList.toggle('solid',scrollY>30)},{passive:true});
+let bgW=innerWidth,bgH=innerHeight;/* the address bar sliding away is also a resize: ignore it so the sky does not redraw */
+addEventListener('resize',()=>{if(innerWidth===bgW&&Math.abs(innerHeight-bgH)<140)return;bgW=innerWidth;bgH=innerHeight;bgSize()});addEventListener('scroll',()=>{sy=scrollY;nav.classList.toggle('solid',scrollY>30)},{passive:true});
 bgSize();
 let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe(orr);
 function frame(t){drawBg(t);if(heroVis)drawOrr(t);drawDeco(t);if(!RED)requestAnimationFrame(frame)}
