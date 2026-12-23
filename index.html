@@ -128,6 +128,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   #dSat{right:-90px;width:150px;height:150px}#dBH{left:-110px;width:180px;height:180px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.box::before,h2::before,.scroll{animation:none}}
+/* mobile install bar */
+.getbar{display:none}
+@media (max-width:760px){.getbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0824f2;border-top:2px solid var(--edge)}
+.getbar img{width:46px;height:46px}.getbar b{font-weight:400;font-size:24px;line-height:1;flex:1}.getbar small{display:block;font-size:16px;color:var(--dim);margin-top:4px}.getbar .btn{font-size:20px;padding:9px 14px;white-space:nowrap}footer{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -147,8 +151,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <h1>NEBULA <span class="p">PIXEL</span><span class="s">STUDIO</span></h1>
     <p data-t="tag">Pikselden yıldızlara: uzayı oynanabilir küçük oyunlara dönüştüren bağımsız bir stüdyo.</p>
     <div class="cta">
-      <a class="btn" href="#games" data-t="seeGame">KOZMIK'i keşfet</a>
-      <a class="btn alt" href="https://youtube.com/@nebulapixelstudio" target="_blank" rel="noopener" data-t="watch">▶ Videoları izle</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.nebulapixel.kozmik" target="_blank" rel="noopener" data-t="play">Google Play'de indir</a>
+      <a class="btn alt" href="#games" data-t="seeGame">KOZMIK'i keşfet</a>
     </div>
   </div>
   <canvas id="orrery" width="380" height="250" aria-label="Pixel solar system"></canvas>
@@ -202,6 +206,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     </div>
   </section>
 </main>
+
+<div class="getbar"><img src="img/kozmik-icon.png" alt=""><b>KOZMIK<small data-t="free">Ücretsiz · 10 dil</small></b><a class="btn" href="https://play.google.com/store/apps/details?id=com.nebulapixel.kozmik" target="_blank" rel="noopener" data-t="play">Google Play'de indir</a></div>
 
 <footer><div class="wrap">
   <span>© 2026 Nebula Pixel Studio</span><span class="sp"></span>
@@ -303,6 +309,11 @@ let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).ob
 function frame(t){drawBg(t);if(heroVis)drawOrr(t);drawDeco(t);if(!RED)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(RED){const k=setInterval(()=>{if(spLoaded>=8){frame(0);clearInterval(k)}},200)}
+</script>
+<script>
+/* carry the visitor's source (utm_*) to Google Play so installs can be told apart in Play Console */
+(()=>{const q=new URLSearchParams(location.search),r=new URLSearchParams();r.set('utm_source',q.get('utm_source')||'website');r.set('utm_medium',q.get('utm_medium')||'site');if(q.get('utm_campaign'))r.set('utm_campaign',q.get('utm_campaign'));
+for(const a of document.querySelectorAll('a[href*="play.google.com/store/apps"]'))a.href+='&referrer='+encodeURIComponent(r)})();
 </script>
 </body>
 </html>
